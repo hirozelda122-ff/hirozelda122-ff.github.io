@@ -1,66 +1,33 @@
 
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | escape }} - ひとりごと置き場</title>
-  <style>
-    body {
-      background: #fafafa;
-      color: #333;
-      font-family: sans-serif;
-      max-width: 800px;
-      margin: auto;
-      padding: 24px;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-    a {
-      color: #555;
-    }
-    header {
-      padding: 20px 0;
-      border-bottom: 1px solid #ddd;
-    }
-    article {
-      background: white;
-      padding: 24px;
-      margin-top: 30px;
-      border: 1px solid #eee;
-      border-radius: 8px;
-    }
-    time {
-      color: #888;
-      font-size: 13px;
-    }
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-    footer {
-      margin-top: 50px;
-      text-align: center;
-      color: #888;
-      font-size: 13px;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h2>ひとりごと置き場</h2>
-    <a href="{{ '/' | relative_url }}">ホームに戻る</a>
-  </header>
+---
+layout: base
+---
+<div class="article-page">
+
+  <a href="{{ '/' | relative_url }}">
+    ← ホームに戻る
+  </a>
 
   <article>
-    <time>{{ page.date | date: "%Y.%m.%d" }}</time>
+    <time>
+      {{ page.date | date: "%Y.%m.%d" }}
+    </time>
+
     <h1>{{ page.title | escape }}</h1>
-    <hr>
-    {{ content }}
+
+    {% if page.thumbnail and page.thumbnail != "" %}
+    <img class="article-cover"
+         src="{{ page.thumbnail | relative_url | escape }}"
+         alt="">
+    {% endif %}
+
+    <div class="article-content">
+      {{ content }}
+    </div>
   </article>
 
-  <footer>
-    &copy; 2026 ひとりごと置き場
-  </footer>
-</body>
-</html>
+  <a href="{{ '/' | relative_url }}">
+    ← 記事一覧に戻る
+  </a>
+
+</div>
