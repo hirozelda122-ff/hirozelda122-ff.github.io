@@ -1,16 +1,36 @@
+
 ---
 layout: base
 ---
+
 <div class="article-page">
 
-  <a href="{{ '/' | relative_url }}">
-    ← ホームに戻る
+  {% if page.categories contains 'works' %}
+    {% assign back_url = '/works/' %}
+    {% assign back_label = '作品一覧に戻る' %}
+  {% elsif page.categories contains 'hobby' %}
+    {% assign back_url = '/hobby/' %}
+    {% assign back_label = '趣味一覧に戻る' %}
+  {% else %}
+    {% assign back_url = '/diary/' %}
+    {% assign back_label = '日記一覧に戻る' %}
+  {% endif %}
+
+  <a href="{{ back_url | relative_url }}">
+    ← {{ back_label }}
   </a>
 
   <article>
+
     <time>
       {{ page.date | date: "%Y.%m.%d" }}
     </time>
+
+    {% if page.work_type %}
+    <span class="category-label">
+      {{ page.work_type | escape }}
+    </span>
+    {% endif %}
 
     <h1>{{ page.title | escape }}</h1>
 
@@ -23,10 +43,38 @@ layout: base
     <div class="article-content">
       {{ content }}
     </div>
+
+    {% if page.categories contains 'works' and page.pages %}
+
+    <div class="work-gallery">
+
+      {% for image in page.pages %}
+
+      <figure>
+
+        <img
+          src="{{ image | relative_url | escape }}"
+          alt="作品画像 {{ forloop.index }}"
+          loading="lazy">
+
+        {% if page.work_type == '漫画' %}
+        <figcaption>
+          {{ forloop.index }} / {{ page.pages.size }}
+        </figcaption>
+        {% endif %}
+
+      </figure>
+
+      {% endfor %}
+
+    </div>
+
+    {% endif %}
+
   </article>
 
-  <a href="{{ '/' | relative_url }}">
-    ← 記事一覧に戻る
+  <a href="{{ back_url | relative_url }}">
+    ← {{ back_label }}
   </a>
 
 </div>
