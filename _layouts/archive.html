@@ -2,17 +2,33 @@
 layout: base
 ---
 <div class="hero">
-  <span class="eyebrow">ARCHIVE</span>
+  <span class="eyebrow">
+    {% if page.category == 'works' %}
+      CREATIVE ARCHIVE
+    {% else %}
+      ARCHIVE
+    {% endif %}
+  </span>
+
   <h1>{{ page.heading | escape }}</h1>
   <p>{{ page.description | escape }}</p>
 </div>
 
 <section id="archive">
 
+  {% if page.category == 'works' %}
+  <div class="work-filters">
+    <button class="work-filter active" data-type="">すべて</button>
+    <button class="work-filter" data-type="漫画">漫画</button>
+    <button class="work-filter" data-type="イラスト">イラスト</button>
+    <button class="work-filter" data-type="小説">小説</button>
+  </div>
+  {% endif %}
+
   <input type="search"
          id="archive-search"
          aria-label="記事検索"
-         placeholder="記事を検索...">
+         placeholder="キーワードで検索...">
 
   <p id="no-results" class="no-results" hidden>
     該当する記事がありません。
@@ -22,79 +38,98 @@ layout: base
 
     {% for post in site.posts %}
 
-    {% if page.category == 'hobby' %}
-      {% unless post.categories contains 'hobby' %}
-        {% continue %}
-      {% endunless %}
-    {% else %}
-      {% if post.categories contains 'hobby' %}
-        {% continue %}
-      {% endif %}
-    {% endif %}
+      {% if page.category == 'works' %}
+        {% unless post.categories contains 'works' %}
+          {% continue %}
+        {% endunless %}
 
-    <article class="post-card">
+      {% elsif page.category == 'hobby' %}
+        {% unless post.categories contains 'hobby' %}
+          {% continue %}
+        {% endunless %}
 
-      <a href="{{ post.url | relative_url }}">
-
-        {% if post.thumbnail and post.thumbnail != "" %}
-
-        <img class="thumbnail"
-             src="{{ post.thumbnail | relative_url | escape }}"
-             loading="lazy"
-             alt="">
-
-        {% else %}
-
-        <div class="thumbnail-placeholder">
-          {{ page.category | upcase }}
-        </div>
-
+      {% else %}
+        {% if post.categories contains 'hobby' or post.categories contains 'works' %}
+          {% continue %}
         {% endif %}
+      {% endif %}
 
-        <div class="card-body">
+      <article class="post-card"
+               data-type="{{ post.work_type | escape }}">
 
-          <time>
-            {{ post.date | date: "%Y.%m.%d" }}
-          </time>
+        <a href="{{ post.url | relative_url }}">
 
-          <h3>{{ post.title | escape }}</h3>
+          {% if post.thumbnail and post.thumbnail != "" %}
+          <img class="thumbnail"
+               src="{{ post.thumbnail | relative_url | escape }}"
+               loading="lazy"
+               alt="">
+          {% else %}
+          <div class="thumbnail-placeholder">
+            {{ page.category | upcase }}
+          </div>
+          {% endif %}
 
-          <p>
-            {{ post.content | strip_html | strip_newlines | truncate: 65 | escape }}
-          </p>
+          <div class="card-body">
 
-          <span class="read-more">
-            READ MORE →
-          </span>
+            <time>
+              {{ post.date | date: "%Y.%m.%d" }}
+            </time>
 
-        </div>
+            {% if post.work_type %}
+            <span class="category-label">
+              {{ post.work_type | escape }}
+            </span>
+            {% endif %}
 
-      </a>
+            <h3>{{ post.title | escape }}</h3>
 
-      <span hidden>
-        {{ post.content | strip_html | escape }}
-      </span>
+            <p>
+              {{ post.content | strip_html | strip_newlines | truncate: 65 | escape }}
+            </p>
 
-    </article>
+            <span class="read-more">
+              {% if page.category == 'works' %}
+                VIEW WORK →
+              {% else %}
+                READ MORE →
+              {% endif %}
+            </span>
+
+          </div>
+        </a>
+
+        <span hidden>
+          {{ post.content | strip_html | escape }}
+        </span>
+
+      </article>
 
     {% endfor %}
 
   </div>
-
 </section>
 
 <script>
   const search = document.getElementById("archive-search");
   const posts = document.querySelectorAll(".post-card");
   const noResults = document.getElementById("no-results");
+  const filters = document.querySelectorAll(".work-filter");
+
+  let selectedType = "";
 
   function filterPosts() {
     const keyword = search.value.toLowerCase().trim();
     let count = 0;
 
     posts.forEach(function(post) {
-      const match = post.textContent
+      const textMatch = post.textContent
         .toLowerCase().includes(keyword);
+
+      const typeMatch = selectedType === ""
+        || post.dataset.type === selectedType;
+
+      const match = textMatch && typeMatch;
 
       post.hidden = !match;
 
@@ -102,10 +137,23 @@ layout: base
     });
 
     noResults.hidden = count !== 0;
-    noResults.textContent = keyword
-      ? "該当する記事がありません。"
-      : "まだ記事がありません。";
+    noResults.textContent = keyword || selectedType
+      ? "該当する作品・記事がありません。"
+      : "まだ投稿がありません。";
   }
+
+  filters.forEach(function(button) {
+    button.addEventListener("click", function() {
+      selectedType = button.dataset.type;
+
+      filters.forEach(function(b) {
+        b.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      filterPosts();
+    });
+  });
 
   search.addEventListener("input", filterPosts);
   filterPosts();
