@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>
+    {% if page.title %}
+    {{ page.title | escape }} |
+    {% endif %}
+    {{ site.title | escape }}
+  </title>
+
+  <script>
+    (function () {
+      let theme;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (e) {}
+
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches ? "dark" : "light";
+      }
+
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="stylesheet"
+        href="{{ '/assets/style.css' | relative_url }}">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="brand"
+         href="{{ '/' | relative_url }}">
+        {{ site.title | escape }}
+      </a>
+
+      <nav>
+        <a href="{{ '/' | relative_url }}">HOME</a>
+        <a href="{{ '/' | relative_url }}#diary">DIARY</a>
+        <a href="{{ '/' | relative_url }}#hobby">HOBBY</a>
+        <a href="{{ '/' | relative_url }}#profile">ABOUT</a>
+
+        <button id="theme-toggle"
+                aria-label="ダークモード切り替え">
+          ☾
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="container">
+    {{ content }}
+  </main>
+
+  <footer>
+    &copy; {{ site.time | date: "%Y" }}
+    {{ site.title | escape }}
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+
+    function updateButton() {
+      const dark = root.dataset.theme === "dark";
+      toggle.textContent = dark ? "☀" : "☾";
+      toggle.setAttribute(
+        "aria-label",
+        dark ? "ライトモードにする" : "ダークモードにする"
+      );
+    }
+
+    toggle.addEventListener("click", function () {
+      const theme = root.dataset.theme === "dark"
+        ? "light" : "dark";
+
+      root.dataset.theme = theme;
+
+      try {
+        localStorage.setItem("theme", theme);
+      } catch (e) {}
+
+      updateButton();
+    });
+
+    updateButton();
+  </script>
+
+</body>
+</html>
