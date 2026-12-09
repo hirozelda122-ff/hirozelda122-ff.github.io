@@ -14,6 +14,56 @@ layout: base
 </div>
 
 
+
+<!-- 最新記事 -->
+
+<section id="latest">
+
+  <div class="section-heading">
+    <h2>Latest.</h2>
+    <span>最新記事</span>
+  </div>
+
+  <div class="latest-list">
+
+    {% for post in site.posts limit:5 %}
+
+    <a class="latest-item"
+       href="{{ post.url | relative_url }}">
+
+      <div>
+        <div class="latest-meta">
+
+          <time>
+            {{ post.date | date: "%Y.%m.%d" }}
+          </time>
+
+          <span class="category-label">
+            {% if post.categories contains 'hobby' %}
+              趣味
+            {% else %}
+              日記
+            {% endif %}
+          </span>
+
+        </div>
+
+        <h3>{{ post.title | escape }}</h3>
+      </div>
+
+      <span class="latest-arrow">→</span>
+
+    </a>
+
+    {% else %}
+    <p>まだ記事がありません。</p>
+    {% endfor %}
+
+  </div>
+
+</section>
+
+
 <!-- 日記 -->
 
 <section id="diary">
