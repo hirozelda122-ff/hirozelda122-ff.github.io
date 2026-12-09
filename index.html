@@ -42,11 +42,15 @@ layout: base
           </time>
 
           <span class="category-label">
-            {% if post.categories contains 'hobby' %}
-              趣味
-            {% else %}
-              日記
-            {% endif %}
+           
+{% if post.categories contains 'works' %}
+  創作
+{% elsif post.categories contains 'hobby' %}
+  趣味
+{% else %}
+  日記
+{% endif %}
+
           </span>
 
         </div>
@@ -109,6 +113,21 @@ layout: base
 
     </a>
 
+    
+<a class="page-link"
+   href="{{ '/works/' | relative_url }}">
+
+  <span class="eyebrow">03 / WORKS</span>
+
+  <h3>Works.</h3>
+
+  <p>漫画、イラスト、小説などの創作物。</p>
+
+  <span class="read-more">作品一覧へ →</span>
+
+</a>
+
+    
   </div>
 
 </section>
