@@ -1,7 +1,9 @@
 ---
 layout: base
 ---
+
 <div class="hero">
+
   <span class="eyebrow">
     PERSONAL BLOG / ARCHIVE
   </span>
@@ -11,8 +13,8 @@ layout: base
   <p>
     日常や趣味について自由に書いていく場所。
   </p>
-</div>
 
+</div>
 
 
 <!-- 最新記事 -->
@@ -32,6 +34,7 @@ layout: base
        href="{{ post.url | relative_url }}">
 
       <div>
+
         <div class="latest-meta">
 
           <time>
@@ -49,6 +52,7 @@ layout: base
         </div>
 
         <h3>{{ post.title | escape }}</h3>
+
       </div>
 
       <span class="latest-arrow">→</span>
@@ -64,201 +68,47 @@ layout: base
 </section>
 
 
-<!-- 日記 -->
+<!-- 各ページへのリンク -->
 
-<section id="diary">
-
-  <div class="section-heading">
-    <h2>Diary.</h2>
-    <span>日記</span>
-  </div>
-
-  <input type="search"
-         aria-label="日記検索"
-         placeholder="日記を検索...">
-
-  <p class="no-results" hidden>
-    該当する記事がありません。
-  </p>
-
-  <div class="post-grid">
-
-    {% for post in site.posts %}
-    {% unless post.categories contains 'hobby' %}
-
-    <article class="post-card">
-      <a href="{{ post.url | relative_url }}">
-
-        {% if post.thumbnail and post.thumbnail != "" %}
-
-        <img class="thumbnail"
-             src="{{ post.thumbnail | relative_url | escape }}"
-             loading="lazy"
-             alt="">
-
-        {% else %}
-
-        <div class="thumbnail-placeholder">
-          DIARY
-        </div>
-
-        {% endif %}
-
-        <div class="card-body">
-
-          <time>
-            {{ post.date | date: "%Y.%m.%d" }}
-          </time>
-
-          <h3>{{ post.title | escape }}</h3>
-
-          <p>
-            {{ post.content | strip_html | strip_newlines | truncate: 65 | escape }}
-          </p>
-
-          <span class="read-more">
-            READ MORE →
-          </span>
-
-        </div>
-      </a>
-
-      <span hidden>
-        {{ post.content | strip_html | escape }}
-      </span>
-
-    </article>
-
-    {% endunless %}
-    {% endfor %}
-
-  </div>
-</section>
-
-
-<!-- 趣味 -->
-
-<section id="hobby">
+<section>
 
   <div class="section-heading">
-    <h2>Hobby.</h2>
-    <span>趣味</span>
+    <h2>Explore.</h2>
+    <span>コンテンツ</span>
   </div>
 
-  <input type="search"
-         aria-label="趣味検索"
-         placeholder="趣味の記事を検索...">
+  <div class="page-links">
 
-  <p class="no-results" hidden>
-    該当する記事がありません。
-  </p>
+    <a class="page-link"
+       href="{{ '/diary/' | relative_url }}">
 
-  <div class="post-grid">
+      <span class="eyebrow">01 / DIARY</span>
+      <h3>Diary.</h3>
+      <p>日々の出来事や思ったこと。</p>
+      <span class="read-more">日記一覧へ →</span>
 
-    {% for post in site.categories.hobby %}
+    </a>
 
-    <article class="post-card">
-      <a href="{{ post.url | relative_url }}">
+    <a class="page-link"
+       href="{{ '/hobby/' | relative_url }}">
 
-        {% if post.thumbnail and post.thumbnail != "" %}
+      <span class="eyebrow">02 / HOBBY</span>
+      <h3>Hobby.</h3>
+      <p>好きなものについての記録。</p>
+      <span class="read-more">趣味の記事一覧へ →</span>
 
-        <img class="thumbnail"
-             src="{{ post.thumbnail | relative_url | escape }}"
-             loading="lazy"
-             alt="">
+    </a>
 
-        {% else %}
+    <a class="page-link"
+       href="{{ '/about/' | relative_url }}">
 
-        <div class="thumbnail-placeholder">
-          HOBBY
-        </div>
+      <span class="eyebrow">03 / ABOUT</span>
+      <h3>About.</h3>
+      <p>このサイトと管理人について。</p>
+      <span class="read-more">プロフィールへ →</span>
 
-        {% endif %}
+    </a>
 
-        <div class="card-body">
-
-          <time>
-            {{ post.date | date: "%Y.%m.%d" }}
-          </time>
-
-          <h3>{{ post.title | escape }}</h3>
-
-          <p>
-            {{ post.content | strip_html | strip_newlines | truncate: 65 | escape }}
-          </p>
-
-          <span class="read-more">
-            READ MORE →
-          </span>
-
-        </div>
-      </a>
-
-      <span hidden>
-        {{ post.content | strip_html | escape }}
-      </span>
-
-    </article>
-
-    {% endfor %}
-
-  </div>
-</section>
-
-
-<!-- プロフィール -->
-
-<section id="profile">
-
-  <div class="section-heading">
-    <h2>About.</h2>
-    <span>プロフィール</span>
-  </div>
-
-  <div class="profile">
-    <h3>管理人について</h3>
-
-    <p>
-      ゲームや漫画、小説などが好きです。
-      趣味や日々の出来事を記録しています。
-    </p>
   </div>
 
 </section>
-
-
-<!-- 記事検索 -->
-
-<script>
-  function setupSearch(sectionId) {
-    const section = document.getElementById(sectionId);
-    const search = section.querySelector("input");
-    const posts = section.querySelectorAll(".post-card");
-    const noResults = section.querySelector(".no-results");
-
-    function filterPosts() {
-      const keyword = search.value.toLowerCase().trim();
-      let count = 0;
-
-      posts.forEach(function (post) {
-        const text = post.textContent.toLowerCase();
-        const match = text.includes(keyword);
-
-        post.hidden = !match;
-
-        if (match) count++;
-      });
-
-      noResults.hidden = count !== 0;
-      noResults.textContent = keyword
-        ? "該当する記事がありません。"
-        : "まだ記事がありません。";
-    }
-
-    search.addEventListener("input", filterPosts);
-    filterPosts();
-  }
-
-  setupSearch("diary");
-  setupSearch("hobby");
-</script>
