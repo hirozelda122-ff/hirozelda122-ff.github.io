@@ -1,171 +1,214 @@
 ---
-layout: null
+layout: base
 ---
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ひとりごと置き場</title>
-  <style>
-    body {
-      background: #fafafa;
-      color: #333;
-      font-family: sans-serif;
-      max-width: 800px;
-      margin: auto;
-      padding: 24px;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-    header {
-      padding: 30px 0;
-      border-bottom: 1px solid #ddd;
-    }
-    nav a {
-      color: #555;
-      margin-right: 20px;
-      text-decoration: none;
-    }
-    section {
-      margin-top: 40px;
-    }
-    article {
-      background: white;
-      padding: 20px;
-      margin-bottom: 12px;
-      border: 1px solid #eee;
-      border-radius: 8px;
-    }
-    article:hover {
-      border-color: #999;
-    }
-    article a {
-      display: block;
-      color: #333;
-      text-decoration: none;
-    }
-    article h3 {
-      margin: 5px 0;
-    }
-    time {
-      color: #888;
-      font-size: 13px;
-    }
-    input[type="search"] {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 14px;
-      margin-bottom: 20px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 16px;
-      background: white;
-    }
-    footer {
-      margin-top: 60px;
-      color: #888;
-      font-size: 13px;
-      text-align: center;
-    }
-    [hidden] {
-      display: none !important;
-    }
-  </style>
-</head>
-<body>
+<div class="hero">
+  <span class="eyebrow">
+    PERSONAL BLOG / ARCHIVE
+  </span>
 
-  <header>
-    <h1>ひとりごと置き場</h1>
-    <p>趣味や日々の出来事を記録する場所。</p>
-    <nav>
-      <a href="#diary">日記</a>
-      <a href="#hobby">趣味</a>
-      <a href="#profile">プロフィール</a>
-    </nav>
-  </header>
+  <h1>日々の記録と、好きなもの。</h1>
 
-  <section id="diary">
-    <h2>最近の日記</h2>
-    <input type="search" aria-label="日記検索" placeholder="日記を検索...">
+  <p>
+    日常や趣味について自由に書いていく場所。
+  </p>
+</div>
 
-    <p class="no-results" hidden>
-      該当する記事がありません。
-    </p>
+
+<!-- 日記 -->
+
+<section id="diary">
+
+  <div class="section-heading">
+    <h2>Diary.</h2>
+    <span>日記</span>
+  </div>
+
+  <input type="search"
+         aria-label="日記検索"
+         placeholder="日記を検索...">
+
+  <p class="no-results" hidden>
+    該当する記事がありません。
+  </p>
+
+  <div class="post-grid">
 
     {% for post in site.posts %}
     {% unless post.categories contains 'hobby' %}
-    <article>
+
+    <article class="post-card">
       <a href="{{ post.url | relative_url }}">
-        <time>{{ post.date | date: "%Y.%m.%d" }}</time>
-        <h3>{{ post.title | escape }}</h3>
-        <span>記事を読む →</span>
+
+        {% if post.thumbnail and post.thumbnail != "" %}
+
+        <img class="thumbnail"
+             src="{{ post.thumbnail | relative_url | escape }}"
+             loading="lazy"
+             alt="">
+
+        {% else %}
+
+        <div class="thumbnail-placeholder">
+          DIARY
+        </div>
+
+        {% endif %}
+
+        <div class="card-body">
+
+          <time>
+            {{ post.date | date: "%Y.%m.%d" }}
+          </time>
+
+          <h3>{{ post.title | escape }}</h3>
+
+          <p>
+            {{ post.content | strip_html | strip_newlines | truncate: 65 | escape }}
+          </p>
+
+          <span class="read-more">
+            READ MORE →
+          </span>
+
+        </div>
       </a>
-      <span hidden>{{ post.content | strip_html | escape }}</span>
+
+      <span hidden>
+        {{ post.content | strip_html | escape }}
+      </span>
+
     </article>
+
     {% endunless %}
     {% endfor %}
-  </section>
 
-  <section id="hobby">
-    <h2>趣味</h2>
-    <p>ゲーム、漫画、小説など。</p>
+  </div>
+</section>
 
-    <input type="search" aria-label="趣味検索" placeholder="趣味の記事を検索...">
 
-    <p class="no-results" hidden>
-      該当する記事がありません。
-    </p>
+<!-- 趣味 -->
+
+<section id="hobby">
+
+  <div class="section-heading">
+    <h2>Hobby.</h2>
+    <span>趣味</span>
+  </div>
+
+  <input type="search"
+         aria-label="趣味検索"
+         placeholder="趣味の記事を検索...">
+
+  <p class="no-results" hidden>
+    該当する記事がありません。
+  </p>
+
+  <div class="post-grid">
 
     {% for post in site.categories.hobby %}
-    <article>
+
+    <article class="post-card">
       <a href="{{ post.url | relative_url }}">
-        <time>{{ post.date | date: "%Y.%m.%d" }}</time>
-        <h3>{{ post.title | escape }}</h3>
-        <span>記事を読む →</span>
+
+        {% if post.thumbnail and post.thumbnail != "" %}
+
+        <img class="thumbnail"
+             src="{{ post.thumbnail | relative_url | escape }}"
+             loading="lazy"
+             alt="">
+
+        {% else %}
+
+        <div class="thumbnail-placeholder">
+          HOBBY
+        </div>
+
+        {% endif %}
+
+        <div class="card-body">
+
+          <time>
+            {{ post.date | date: "%Y.%m.%d" }}
+          </time>
+
+          <h3>{{ post.title | escape }}</h3>
+
+          <p>
+            {{ post.content | strip_html | strip_newlines | truncate: 65 | escape }}
+          </p>
+
+          <span class="read-more">
+            READ MORE →
+          </span>
+
+        </div>
       </a>
-      <span hidden>{{ post.content | strip_html | escape }}</span>
+
+      <span hidden>
+        {{ post.content | strip_html | escape }}
+      </span>
+
     </article>
+
     {% endfor %}
-  </section>
 
-  <section id="profile">
-    <h2>プロフィール</h2>
-    <p>のんびりと日常を記録しています。</p>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    &copy; 2026 ひとりごと置き場
-  </footer>
 
-  <script>
-    function setupSearch(sectionId) {
-      const section = document.getElementById(sectionId);
-      const search = section.querySelector("input");
-      const posts = section.querySelectorAll("article");
-      const noResults = section.querySelector(".no-results");
+<!-- プロフィール -->
 
-      function filterPosts() {
-        const keyword = search.value.toLowerCase().trim();
-        let count = 0;
+<section id="profile">
 
-        posts.forEach(function(post) {
-          const text = post.textContent.toLowerCase();
-          const match = text.includes(keyword);
-          post.hidden = !match;
-          if (match) count++;
-        });
+  <div class="section-heading">
+    <h2>About.</h2>
+    <span>プロフィール</span>
+  </div>
 
-        noResults.hidden = count !== 0;
-      }
+  <div class="profile">
+    <h3>管理人について</h3>
 
-      search.addEventListener("input", filterPosts);
-      filterPosts();
+    <p>
+      ゲームや漫画、小説などが好きです。
+      趣味や日々の出来事を記録しています。
+    </p>
+  </div>
+
+</section>
+
+
+<!-- 記事検索 -->
+
+<script>
+  function setupSearch(sectionId) {
+    const section = document.getElementById(sectionId);
+    const search = section.querySelector("input");
+    const posts = section.querySelectorAll(".post-card");
+    const noResults = section.querySelector(".no-results");
+
+    function filterPosts() {
+      const keyword = search.value.toLowerCase().trim();
+      let count = 0;
+
+      posts.forEach(function (post) {
+        const text = post.textContent.toLowerCase();
+        const match = text.includes(keyword);
+
+        post.hidden = !match;
+
+        if (match) count++;
+      });
+
+      noResults.hidden = count !== 0;
+      noResults.textContent = keyword
+        ? "該当する記事がありません。"
+        : "まだ記事がありません。";
     }
 
-    setupSearch("diary");
-    setupSearch("hobby");
-  </script>
+    search.addEventListener("input", filterPosts);
+    filterPosts();
+  }
 
-</body>
-</html>
+  setupSearch("diary");
+  setupSearch("hobby");
+</script>
