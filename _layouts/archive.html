@@ -1,0 +1,112 @@
+---
+layout: base
+---
+<div class="hero">
+  <span class="eyebrow">ARCHIVE</span>
+  <h1>{{ page.heading | escape }}</h1>
+  <p>{{ page.description | escape }}</p>
+</div>
+
+<section id="archive">
+
+  <input type="search"
+         id="archive-search"
+         aria-label="記事検索"
+         placeholder="記事を検索...">
+
+  <p id="no-results" class="no-results" hidden>
+    該当する記事がありません。
+  </p>
+
+  <div class="post-grid">
+
+    {% for post in site.posts %}
+
+    {% if page.category == 'hobby' %}
+      {% unless post.categories contains 'hobby' %}
+        {% continue %}
+      {% endunless %}
+    {% else %}
+      {% if post.categories contains 'hobby' %}
+        {% continue %}
+      {% endif %}
+    {% endif %}
+
+    <article class="post-card">
+
+      <a href="{{ post.url | relative_url }}">
+
+        {% if post.thumbnail and post.thumbnail != "" %}
+
+        <img class="thumbnail"
+             src="{{ post.thumbnail | relative_url | escape }}"
+             loading="lazy"
+             alt="">
+
+        {% else %}
+
+        <div class="thumbnail-placeholder">
+          {{ page.category | upcase }}
+        </div>
+
+        {% endif %}
+
+        <div class="card-body">
+
+          <time>
+            {{ post.date | date: "%Y.%m.%d" }}
+          </time>
+
+          <h3>{{ post.title | escape }}</h3>
+
+          <p>
+            {{ post.content | strip_html | strip_newlines | truncate: 65 | escape }}
+          </p>
+
+          <span class="read-more">
+            READ MORE →
+          </span>
+
+        </div>
+
+      </a>
+
+      <span hidden>
+        {{ post.content | strip_html | escape }}
+      </span>
+
+    </article>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+<script>
+  const search = document.getElementById("archive-search");
+  const posts = document.querySelectorAll(".post-card");
+  const noResults = document.getElementById("no-results");
+
+  function filterPosts() {
+    const keyword = search.value.toLowerCase().trim();
+    let count = 0;
+
+    posts.forEach(function(post) {
+      const match = post.textContent
+        .toLowerCase().includes(keyword);
+
+      post.hidden = !match;
+
+      if (match) count++;
+    });
+
+    noResults.hidden = count !== 0;
+    noResults.textContent = keyword
+      ? "該当する記事がありません。"
+      : "まだ記事がありません。";
+  }
+
+  search.addEventListener("input", filterPosts);
+  filterPosts();
+</script>
