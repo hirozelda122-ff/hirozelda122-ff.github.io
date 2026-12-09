@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -33,6 +36,10 @@
       border: 1px solid #eee;
       border-radius: 8px;
     }
+    article img {
+      max-width: 100%;
+      height: auto;
+    }
     time {
       color: #888;
       font-size: 13px;
@@ -59,11 +66,15 @@
 
   <section id="diary">
     <h2>最近の日記</h2>
+
+    {% for post in site.posts %}
     <article>
-      <time>2026.12.09</time>
-      <h3>ホームページを作りました</h3>
-      <p>今日から気ままに更新していきます。</p>
+      <time>{{ post.date | date: "%Y.%m.%d" }}</time>
+      <h3>{{ post.title | escape }}</h3>
+      <div>{{ post.content }}</div>
     </article>
+    {% endfor %}
+
   </section>
 
   <section id="hobby">
