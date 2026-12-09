@@ -435,3 +435,74 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* 創作ページ */
+
+.work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.work-filter {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.work-filter:hover {
+  background: var(--hover);
+}
+
+.work-filter.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+/* 漫画・イラスト表示 */
+
+.work-gallery {
+  max-width: 800px;
+  margin: 30px auto;
+}
+
+.work-gallery figure {
+  margin: 0 0 24px;
+}
+
+.work-gallery img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: white;
+  border-radius: 4px;
+}
+
+.work-gallery figcaption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px;
+}
+
+/* トップページの4つのメニュー */
+
+.page-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 600px) {
+  .page-links {
+    grid-template-columns: 1fr;
+  }
+}
