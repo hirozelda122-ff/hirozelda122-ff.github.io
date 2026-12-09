@@ -14,6 +14,29 @@ layout: base
   <p>{{ page.description | escape }}</p>
 </div>
 
+{% if page.category == 'works' %}
+<details class="profile">
+  <summary>創作物について・注意事項</summary>
+
+  <p>当サイトの創作物は、個人の趣味の範囲で
+  制作・公開しているものです。
+  商業的な目的は一切なく、
+  金銭のやり取りも行いません。</p>
+
+  <p>無断転載・再配布・販売および
+  営利目的での利用はご遠慮ください。</p>
+
+  <p>一部の作品には、既存の漫画・アニメ・ゲームなどの
+  パロディやオマージュが含まれる場合があります。</p>
+
+  <p>原作および公式の関係者・団体とは
+  一切関係ありません。</p>
+
+  <p>著作権等を侵害する意図はなく、
+  権利上の問題がある場合には適宜対応いたします。</p>
+</details>
+{% endif %}
+
 <section id="archive">
 
   {% if page.category == 'works' %}
