@@ -1,3 +1,4 @@
+
 ---
 layout: null
 ---
@@ -52,7 +53,7 @@ layout: null
       color: #888;
       font-size: 13px;
     }
-    #search {
+    input[type="search"] {
       box-sizing: border-box;
       width: 100%;
       padding: 14px;
@@ -67,6 +68,9 @@ layout: null
       color: #888;
       font-size: 13px;
       text-align: center;
+    }
+    [hidden] {
+      display: none !important;
     }
   </style>
 </head>
@@ -84,20 +88,38 @@ layout: null
 
   <section id="diary">
     <h2>最近の日記</h2>
+    <input type="search" aria-label="日記検索" placeholder="日記を検索...">
 
-    <input
-      type="search"
-      id="search"
-      aria-label="記事検索"
-      placeholder="記事を検索..."
-    >
-
-    <p id="no-results" hidden>
+    <p class="no-results" hidden>
       該当する記事がありません。
     </p>
 
     {% for post in site.posts %}
-    <article class="post">
+    {% unless post.categories contains 'hobby' %}
+    <article>
+      <a href="{{ post.url | relative_url }}">
+        <time>{{ post.date | date: "%Y.%m.%d" }}</time>
+        <h3>{{ post.title | escape }}</h3>
+        <span>記事を読む →</span>
+      </a>
+      <span hidden>{{ post.content | strip_html | escape }}</span>
+    </article>
+    {% endunless %}
+    {% endfor %}
+  </section>
+
+  <section id="hobby">
+    <h2>趣味</h2>
+    <p>ゲーム、漫画、小説など。</p>
+
+    <input type="search" aria-label="趣味検索" placeholder="趣味の記事を検索...">
+
+    <p class="no-results" hidden>
+      該当する記事がありません。
+    </p>
+
+    {% for post in site.categories.hobby %}
+    <article>
       <a href="{{ post.url | relative_url }}">
         <time>{{ post.date | date: "%Y.%m.%d" }}</time>
         <h3>{{ post.title | escape }}</h3>
@@ -106,12 +128,6 @@ layout: null
       <span hidden>{{ post.content | strip_html | escape }}</span>
     </article>
     {% endfor %}
-
-  </section>
-
-  <section id="hobby">
-    <h2>趣味</h2>
-    <p>ゲーム、漫画、小説など。</p>
   </section>
 
   <section id="profile">
@@ -124,24 +140,32 @@ layout: null
   </footer>
 
   <script>
-    const search = document.getElementById("search");
-    const posts = document.querySelectorAll(".post");
-    const noResults = document.getElementById("no-results");
+    function setupSearch(sectionId) {
+      const section = document.getElementById(sectionId);
+      const search = section.querySelector("input");
+      const posts = section.querySelectorAll("article");
+      const noResults = section.querySelector(".no-results");
 
-    search.addEventListener("input", function () {
-      const keyword = search.value.toLowerCase().trim();
-      let count = 0;
+      function filterPosts() {
+        const keyword = search.value.toLowerCase().trim();
+        let count = 0;
 
-      posts.forEach(function (post) {
-        const text = post.textContent.toLowerCase();
-        const match = text.includes(keyword);
-        post.hidden = !match;
+        posts.forEach(function(post) {
+          const text = post.textContent.toLowerCase();
+          const match = text.includes(keyword);
+          post.hidden = !match;
+          if (match) count++;
+        });
 
-        if (match) count++;
-      });
+        noResults.hidden = count !== 0;
+      }
 
-      noResults.hidden = count !== 0;
-    });
+      search.addEventListener("input", filterPosts);
+      filterPosts();
+    }
+
+    setupSearch("diary");
+    setupSearch("hobby");
   </script>
 
 </body>
