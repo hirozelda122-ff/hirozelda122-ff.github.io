@@ -1,0 +1,18 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+name: posts
+label: 日記
+type: collection
+path: _posts
+filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+fields:
+name: title
+label: タイトル
+type: string
+required: true
+name: body
+label: 本文
+type: rich-text
