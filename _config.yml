@@ -1,0 +1,3 @@
+title: 気ままな日常
+timezone: Asia/Tokyo
+defaults: [{scope: {path: "", type: posts}, values: {layout: post}}]
