@@ -394,3 +394,44 @@ footer {
     padding: 14px;
   }
 }
+
+
+/* 各ページへのリンク */
+
+.page-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.page-link {
+  display: block;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  transition: transform 0.2s,
+              border-color 0.2s;
+}
+
+.page-link:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.page-link h3 {
+  font-size: 26px;
+  margin: 10px 0;
+}
+
+.page-link p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .page-links {
+    grid-template-columns: 1fr;
+  }
+}
