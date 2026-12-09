@@ -1,3 +1,4 @@
+
 ---
 layout: null
 ---
@@ -6,7 +7,7 @@ layout: null
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>興味本位で作ったサイト</title>
+  <title>気ままな日常</title>
   <style>
     body {
       background: #fafafa;
@@ -16,6 +17,7 @@ layout: null
       margin: auto;
       padding: 24px;
       line-height: 1.8;
+      overflow-wrap: anywhere;
     }
     header {
       padding: 30px 0;
@@ -31,18 +33,35 @@ layout: null
     }
     article {
       background: white;
-      padding: 24px;
-      margin-bottom: 16px;
+      padding: 20px;
+      margin-bottom: 12px;
       border: 1px solid #eee;
       border-radius: 8px;
     }
-    article img {
-      max-width: 100%;
-      height: auto;
+    article:hover {
+      border-color: #999;
+    }
+    article a {
+      display: block;
+      color: #333;
+      text-decoration: none;
+    }
+    article h3 {
+      margin: 5px 0;
     }
     time {
       color: #888;
       font-size: 13px;
+    }
+    #search {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      background: white;
     }
     footer {
       margin-top: 60px;
@@ -55,7 +74,7 @@ layout: null
 <body>
 
   <header>
-    <h1>興味本位で作ったサイト</h1>
+    <h1>気ままな日常。</h1>
     <p>趣味や日々の出来事を記録する場所。</p>
     <nav>
       <a href="#diary">日記</a>
@@ -67,11 +86,25 @@ layout: null
   <section id="diary">
     <h2>最近の日記</h2>
 
+    <input
+      type="search"
+      id="search"
+      aria-label="記事検索"
+      placeholder="記事を検索..."
+    >
+
+    <p id="no-results" hidden>
+      該当する記事がありません。
+    </p>
+
     {% for post in site.posts %}
-    <article>
-      <time>{{ post.date | date: "%Y.%m.%d" }}</time>
-      <h3>{{ post.title | escape }}</h3>
-      <div>{{ post.content }}</div>
+    <article class="post">
+      <a href="{{ post.url | relative_url }}">
+        <time>{{ post.date | date: "%Y.%m.%d" }}</time>
+        <h3>{{ post.title | escape }}</h3>
+        <span>記事を読む →</span>
+      </a>
+      <span hidden>{{ post.content | strip_html | escape }}</span>
     </article>
     {% endfor %}
 
@@ -90,6 +123,27 @@ layout: null
   <footer>
     &copy; 2026 気ままな日常。
   </footer>
+
+  <script>
+    const search = document.getElementById("search");
+    const posts = document.querySelectorAll(".post");
+    const noResults = document.getElementById("no-results");
+
+    search.addEventListener("input", function () {
+      const keyword = search.value.toLowerCase().trim();
+      let count = 0;
+
+      posts.forEach(function (post) {
+        const text = post.textContent.toLowerCase();
+        const match = text.includes(keyword);
+        post.hidden = !match;
+
+        if (match) count++;
+      });
+
+      noResults.hidden = count !== 0;
+    });
+  </script>
 
 </body>
 </html>
